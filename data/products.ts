@@ -9,6 +9,7 @@ import { newCategoryProducts } from "./products/new-categories";
 import { infrastructureCategoryProducts } from "./products/infrastructure-categories";
 import { inputPeripheralProducts } from "./products/input-peripherals-categories";
 import { revenueExpansion2026 } from "./products/revenue-expansion-2026";
+import { phonesSept2026 } from "./products/phones-sept-2026";
 import { applyCustomerRatingsInPlace } from "@/lib/apply-customer-ratings";
 import { revenueExpansionSept2026 } from "@/data/products/revenue-expansion-sept-2026";
 
@@ -82,6 +83,7 @@ export const products: Product[] = [
   ...inputPeripheralProducts,
   ...revenueExpansion2026,
   ...revenueExpansionSept2026,
+  ...phonesSept2026,
 ];
 
 applyCustomerRatingsInPlace(products);

@@ -1,5 +1,6 @@
 import AtlasTrackedLink from "@/components/AtlasTrackedLink";
 import ProductExplorer from "@/components/ProductExplorer";
+import ProductImage from "@/components/ProductImage";
 import { getCategory } from "@/data/categories";
 import { products } from "@/data/products";
 
@@ -197,6 +198,31 @@ export default function CategoryLanding({
                       </span>
                     </p>
                   </div>
+
+                  <AtlasTrackedLink
+                    href={`/products/${product.slug}`}
+                    eventName="review_click"
+                    eventParams={{
+                      product_slug: product.slug,
+                      product_name: product.name,
+                      category_id: category.id,
+                      category_rank: index + 1,
+                      source_surface: "category_top_three_image",
+                    }}
+                    className="mt-5 block overflow-hidden rounded-2xl border border-white/10 bg-slate-950"
+                  >
+                    <div className="aspect-[4/3] w-full">
+                      <ProductImage
+                        slug={product.slug}
+                        src={product.image?.src}
+                        alt={product.image?.alt || product.name}
+                        aspectRatio="card"
+                        className="w-full"
+                        imageClassName="object-contain"
+                        sizes="(max-width: 1024px) 100vw, 33vw"
+                      />
+                    </div>
+                  </AtlasTrackedLink>
 
                   <p className="mt-5 text-sm font-semibold text-cyan-400">
                     {product.brand}

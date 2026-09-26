@@ -81,6 +81,28 @@ export const categories: CategoryConfig[] = [
     ],
   },
   {
+    id: "phones",
+    label: "Phones",
+    href: "/phones",
+    bestHref: "/best-phones",
+    compareHref: "/compare?category=phones",
+    description: "Flagship smartphones and foldables for photography, productivity, AI features, gaming, and everyday use.",
+    scoreLabels: {
+      design: "Design",
+      display: "Display",
+      performance: "Performance",
+      camera: "Camera",
+      battery: "Battery",
+      software: "Software",
+      connectivity: "Connectivity",
+      value: "Value",
+    },
+    cardFields: [
+      { label: "Display", getValue: (product) => product.specs.display ?? "Varies" },
+      { label: "Processor", getValue: (product) => product.specs.processor ?? "Varies" },
+    ],
+  },
+  {
     id: "tablets",
     label: "Tablets",
     href: "/tablets",
