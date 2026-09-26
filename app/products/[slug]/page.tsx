@@ -823,7 +823,38 @@ export default async function ProductPage({
           </section>
         )}
 
-        <section className="mt-12 rounded-3xl border border-white/10 bg-white/5 p-7">
+        <section className="mt-12 rounded-3xl border border-cyan-400/20 bg-cyan-400/5 p-7">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
+            Our review process
+          </p>
+
+          <h2 className="mt-3 text-2xl font-bold">
+            How we evaluated {product.name}
+          </h2>
+
+          <p className="mt-4 max-w-3xl leading-7 text-slate-300">
+            Project C2H4N3 evaluates this product using its specifications,
+            features, intended use cases, strengths, drawbacks, customer-rating
+            signals, and the sources listed below. The editorial score and
+            verdict are separate from retailer relationships and are intended
+            to help readers compare this product with alternatives in the same
+            category.
+          </p>
+
+          <p className="mt-4 text-sm leading-6 text-slate-400">
+            Scores and recommendations can change as products, pricing,
+            availability, and supporting information change.
+          </p>
+
+          <Link
+            href="/editorial-policy"
+            className="mt-5 inline-flex font-semibold text-cyan-300 transition hover:text-cyan-200"
+          >
+            Read our full editorial policy →
+          </Link>
+        </section>
+
+        <section className="mt-8 rounded-3xl border border-white/10 bg-white/5 p-7">
           <h2 className="text-2xl font-bold">Product sources</h2>
 
           <div className="mt-6 space-y-4">

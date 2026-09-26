@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/compare",
     "/contact",
     "/editorial-policy",
+    "/privacy-policy",
+    "/terms",
     "/top-picks",
   ];
 

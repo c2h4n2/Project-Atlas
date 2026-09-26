@@ -9,6 +9,8 @@ const explore = [
 const trust = [
   { label: "Editorial policy", href: "/editorial-policy" },
   { label: "Affiliate disclosure", href: "/affiliate-disclosure" },
+  { label: "Privacy policy", href: "/privacy-policy" },
+  { label: "Terms of use", href: "/terms" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -26,7 +28,7 @@ export default function Footer() {
             specifications, and retailer availability so buyers can make clearer comparisons.
           </p>
           <p className="mt-4 text-xs leading-5 text-slate-500">
-            Atlas may earn a commission from qualifying purchases through retailer links at no
+            Project C2H4N3 may earn a commission from qualifying purchases through retailer links at no
             additional cost to you. Affiliate relationships do not determine editorial scores.
           </p>
         </div>
