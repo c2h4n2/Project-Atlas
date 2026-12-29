@@ -6,8 +6,8 @@ function getVerdict(product: Product) {
     product.editorialScore >= 9.2
   ) {
     return {
-      label: "Top Choice",
-      detail: "One of our strongest picks in this category.",
+      label: "High catalog score",
+      detail: "Preliminary score; confirm fit and evidence before choosing.",
     };
   }
 
@@ -16,15 +16,15 @@ function getVerdict(product: Product) {
     product.editorialScore >= 8.7
   ) {
     return {
-      label: "Recommended",
-      detail: "Excellent performance for most buyers.",
+      label: "Strong catalog score",
+      detail: "Preliminary estimate, not measured performance.",
     };
   }
 
   if (product.editorialScore >= 8.2) {
     return {
-      label: "Good Pick",
-      detail: "A solid option with very good overall value.",
+      label: "Catalog candidate",
+      detail: "Compare the documented specifications and total cost.",
     };
   }
 

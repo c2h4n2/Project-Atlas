@@ -10,6 +10,7 @@ const navigation = [
   { label: "Categories", href: "/all-products#browse-categories" },
   { label: "Top Picks", href: "/top-picks" },
   { label: "Compare", href: "/compare" },
+  { label: "Guides & tools", href: "/guides" },
   { label: "About", href: "/about" },
 ];
 
@@ -38,7 +39,7 @@ export default function Header() {
             height={768}
             priority
             unoptimized
-            className="h-auto w-[310px] max-w-[68vw] object-contain sm:w-[390px] lg:w-[430px]"
+            className="h-auto w-[310px] max-w-[68vw] object-contain sm:w-[390px] lg:w-[310px] xl:w-[390px]"
           />
         </Link>
 
@@ -50,7 +51,7 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
+              className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition ${
                 isActive(item.href)
                   ? "bg-white/10 text-cyan-300"
                   : "text-slate-300 hover:bg-white/5 hover:text-white"

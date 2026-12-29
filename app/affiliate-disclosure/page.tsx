@@ -88,7 +88,7 @@ export default function AffiliateDisclosurePage() {
 
             <p className="mt-3">
               Questions about this disclosure can be submitted through the
-              Project C2H4N3 contact page once it becomes available.
+              Project C2H4N3 <Link href="/contact" className="text-cyan-300 underline">contact page</Link>.
             </p>
           </section>
         </div>

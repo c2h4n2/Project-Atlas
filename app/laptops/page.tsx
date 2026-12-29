@@ -1,3 +1,4 @@
+import Link from "next/link";
 import LaptopUseCaseExplorer from "@/components/LaptopUseCaseExplorer";
 import { products } from "@/data/products";
 
@@ -23,6 +24,7 @@ export default function LaptopsPage() {
           battery life, and practical value across current laptop models.
         </p>
 
+        <Link href="/guides/laptop-configuration-checklist" className="mt-5 inline-block font-bold text-cyan-300">Laptop configuration checklist →</Link>
         <div className="mt-10">
           <LaptopUseCaseExplorer products={laptopProducts} />
         </div>

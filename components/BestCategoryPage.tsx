@@ -1,3 +1,4 @@
+import { buyerGuides } from "@/data/buyer-guides";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import RetailerButtons from "@/components/RetailerButtons";
@@ -32,6 +33,7 @@ export default function BestCategoryPage({
   categoryId: string;
 }) {
   const category = getCategory(categoryId);
+  const guide = buyerGuides.find(item => item.categoryId === categoryId);
 
   if (!category) {
     return null;
@@ -111,7 +113,7 @@ export default function BestCategoryPage({
         },
         {
           question: `Is the #1 ranked ${category.label.toLowerCase().replace(/s$/, "")} best for everyone?`,
-          answer: `No. The #1 product has the highest current C2H4N3 score in this category, but another product may be a better fit if your priorities, budget, preferred features, or use case are different.`,
+          answer: `No. The #1 product has the highest current Catalog score in this category, but another product may be a better fit if your priorities, budget, preferred features, or use case are different.`,
         },
       ]
     : [];
@@ -239,6 +241,12 @@ export default function BestCategoryPage({
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16">
+        <p className="mb-6 text-sm leading-6 text-slate-300">Rankings use provisional catalog scores, not laboratory measurements. Confirm each product&apos;s evidence, compatibility and price.</p>
+        {guide && <aside className="mb-8 rounded-2xl border border-cyan-400/20 bg-slate-900 p-6">
+          <h2 className="text-xl font-bold">{guide.title}</h2>
+          <p className="mt-2 text-slate-300">{guide.description}</p>
+          <Link href={`/guides/${guide.slug}`} className="mt-3 inline-block font-bold text-cyan-300">Open buying guide →</Link>
+        </aside>}
         {topProduct && (
           <section className="overflow-hidden rounded-[2rem] border border-cyan-400/30 bg-cyan-400/5">
             <div className="grid lg:grid-cols-[1.25fr_0.75fr]">
@@ -286,7 +294,7 @@ export default function BestCategoryPage({
                   </span>
 
                   <span className="rounded-full border border-white/10 bg-slate-950/70 px-4 py-2 text-sm font-semibold text-cyan-300">
-                    C2H4N3 score {topProduct.editorialScore.toFixed(1)}/10
+                    Catalog score {topProduct.editorialScore.toFixed(1)}/10
                   </span>
                 </div>
 
@@ -303,7 +311,7 @@ export default function BestCategoryPage({
                     }}
                     className="rounded-full bg-cyan-400 px-6 py-3 text-center font-semibold text-slate-950 transition hover:bg-cyan-300"
                   >
-                    Read full review
+                    View product details
                   </AtlasTrackedLink>
 
                   <AtlasTrackedLink
@@ -642,7 +650,7 @@ export default function BestCategoryPage({
 
                     <div className="mt-4 flex items-center justify-between gap-4 text-sm">
                       <span className="text-slate-400">
-                        C2H4N3 scores
+                        Catalog scores
                       </span>
 
                       <span className="font-bold text-cyan-300">

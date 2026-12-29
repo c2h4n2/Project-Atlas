@@ -18,9 +18,6 @@ function getSourceKey(source: ProductSource) {
 
 export function applyCustomerRatingsInPlace(products: Product[]) {
   for (const product of products) {
-    const originalCustomerRating = product.customerRating;
-    const originalReviewCount = product.totalReviewCount;
-
     const synced = customerRatingsBySlug[product.slug] ?? [];
 
     if (synced.length > 0) {
@@ -53,14 +50,7 @@ export function applyCustomerRatingsInPlace(products: Product[]) {
       continue;
     }
 
-    // Preserve existing catalog rating data when no exact-match synced
-    // source has been added yet. Do not erase valid historical ratings.
-    if (originalCustomerRating > 0) {
-      product.customerRating = originalCustomerRating;
-      product.totalReviewCount = originalReviewCount;
-      continue;
-    }
-
+    // Do not publish customer ratings without a linked rating source.
     product.customerRating = 0;
     product.totalReviewCount = 0;
   }

@@ -10,6 +10,8 @@ import RetailerButtons from "@/components/RetailerButtons";
 import { getCategory } from "@/data/categories";
 import { products } from "@/data/products";
 import { hasLocalProductImage } from "@/data/local-product-images";
+import { buyerGuides } from "@/data/buyer-guides";
+import { hasSource, productAnalysis } from "@/data/product-analysis";
 import { seoComparisons } from "@/data/seo-comparisons";
 
 type ProductPageProps = {
@@ -18,7 +20,7 @@ type ProductPageProps = {
 
 function getSiteUrl() {
   return (
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000"
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://project-c2h4n3.vercel.app"
   ).replace(/\/$/, "");
 }
 
@@ -50,16 +52,18 @@ export async function generateMetadata({
   const productUrl = absolute(`/products/${product.slug}`);
   const imageUrl = product.image.src ? absolute(product.image.src) : null;
 
-  const pageTitle = `${product.name} Review: Pros, Cons, Specs & Verdict`;
+  const analysis = productAnalysis[product.slug];
+  const pageTitle = analysis ? `${product.name}: Buying Analysis and Trade-offs` : `${product.name}: Product Details and Specifications`;
 
   return {
     title: pageTitle,
-    description: product.shortDescription,
+    description: analysis?.summary ?? product.shortDescription,
     alternates: { canonical: productUrl },
+    ...(!hasSource(product) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "article",
       title: pageTitle,
-      description: product.shortDescription,
+      description: analysis?.summary ?? product.shortDescription,
       url: productUrl,
       siteName: "Project C2H4N3",
       ...(imageUrl
@@ -69,7 +73,7 @@ export async function generateMetadata({
     twitter: {
       card: imageUrl ? "summary_large_image" : "summary",
       title: pageTitle,
-      description: product.shortDescription,
+      description: analysis?.summary ?? product.shortDescription,
       ...(imageUrl ? { images: [imageUrl] } : {}),
     },
   };
@@ -85,6 +89,8 @@ export default async function ProductPage({
 
   const categoryId = product.categoryId ?? "ai-glasses";
   const category = getCategory(categoryId);
+  const analysis = productAnalysis[product.slug];
+  const guide = buyerGuides.find((item) => item.categoryId === categoryId);
 
   const rankingCategory = (
     product.categoryId
@@ -203,32 +209,7 @@ export default async function ProductPage({
       name: product.brand,
     },
     category: product.category,
-    review: {
-      "@type": "Review",
-      author: {
-        "@type": "Organization",
-        name: "Project C2H4N3",
-      },
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: product.editorialScore,
-        bestRating: 10,
-        worstRating: 1,
-      },
-      reviewBody: product.editorVerdict,
-    },
-    ...(product.customerRating > 0 &&
-    product.totalReviewCount > 0
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: product.customerRating,
-            bestRating: 5,
-            worstRating: 1,
-            reviewCount: product.totalReviewCount,
-          },
-        }
-      : {}),
+
   };
 
   const breadcrumbJsonLd = {
@@ -315,7 +296,7 @@ export default async function ProductPage({
 
             <div className="p-7 sm:p-10">
               <p className="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
-                {product.category} review
+                {product.category} · {analysis ? "Buying analysis" : "Catalog overview"}
               </p>
 
               <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
@@ -327,13 +308,14 @@ export default async function ProductPage({
               </p>
 
               <p className="mt-6 text-lg leading-8 text-slate-300">
-                {product.shortDescription}
+                {analysis?.summary ?? product.shortDescription}
               </p>
+              <p className="mt-3 text-sm leading-6 text-slate-400">{analysis ? "Specifications checked December 29, 2026. Research-based analysis; no hands-on test claimed." : hasSource(product) ? "Preliminary catalog information. Specifications and scores have not been independently tested." : "Research pending: this entry does not yet have a supporting source link. Verify the model and specifications before relying on it."}</p>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-4">
                   <p className="text-xs uppercase tracking-widest text-cyan-300">
-                    C2H4N3 score
+                    Provisional catalog score
                   </p>
 
                   <p className="mt-2 flex items-baseline gap-2 text-4xl font-black">
@@ -345,7 +327,7 @@ export default async function ProductPage({
 
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                   <p className="text-xs uppercase tracking-widest text-cyan-300">
-                    Overall score
+                    Reported customer rating
                   </p>
 
                   <div className="mt-2">
@@ -355,7 +337,7 @@ export default async function ProductPage({
 
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:col-span-2">
                   <p className="text-xs uppercase tracking-widest text-cyan-300">
-                    C2H4N3 verdict
+                    Catalog classification
                   </p>
 
                   <div className="mt-2">
@@ -369,7 +351,7 @@ export default async function ProductPage({
                   href="#editors-verdict"
                   className="rounded-full bg-cyan-400 px-6 py-3.5 text-center font-bold text-slate-950"
                 >
-                  Read our verdict
+                  Read buying notes
                 </a>
 
                 {category && (
@@ -394,7 +376,7 @@ export default async function ProductPage({
               {categoryRank > 0 && (
                 <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
-                    Category ranking
+                    Provisional category ranking
                   </p>
 
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -436,6 +418,25 @@ export default async function ProductPage({
             </div>
           </div>
         </section>
+
+        {analysis && (
+          <section className="mt-12 rounded-3xl border border-cyan-400/25 bg-slate-900 p-7 sm:p-9">
+            <h2 className="text-3xl font-bold">Is it right for your setup?</h2>
+            <h3 className="mt-6 text-lg font-bold text-cyan-300">When it makes sense</h3>
+            <p className="mt-2 leading-8 text-slate-300">{analysis.fit}</p>
+            <h3 className="mt-6 text-lg font-bold text-cyan-300">When to choose something else</h3>
+            <p className="mt-2 leading-8 text-slate-300">{analysis.tradeoff}</p>
+            <h3 className="mt-6 text-lg font-bold">Before placing an order</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-300">{analysis.verify.map(item => <li key={item}>{item}</li>)}</ul>
+            <p className="mt-6 text-sm text-slate-400">Source: <a href={analysis.sourceUrl} rel="noopener noreferrer" target="_blank" className="text-cyan-300 underline">{analysis.sourceLabel}</a> (checked December 29, 2026).</p>
+            <Link href={`/guides/${analysis.guideSlug}`} className="mt-5 inline-block font-bold text-cyan-300">Use our buying guide →</Link>
+          </section>
+        )}
+        {!analysis && guide && <aside className="mt-10 rounded-2xl border border-cyan-400/20 bg-slate-900 p-5">
+          <h2 className="text-xl font-bold">{guide.title}</h2>
+          <p className="mt-2 leading-7 text-slate-300">{guide.description}</p>
+          <Link className="mt-3 inline-block font-bold text-cyan-300" href={`/guides/${guide.slug}`}>Open buying guide →</Link>
+        </aside>}
 
         <section className="mt-12 rounded-3xl border border-white/10 bg-white/5 p-7 sm:p-9">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -484,7 +485,7 @@ export default async function ProductPage({
                 Biggest trade-off
               </p>
               <p className="mt-4 text-sm leading-6 text-slate-200">
-                {product.cons[0] ?? "No major drawback is listed in the current review."}
+                {product.cons[0] ?? "No drawback has been documented in the catalog yet."}
               </p>
             </div>
           </div>
@@ -495,11 +496,11 @@ export default async function ProductPage({
           className="mt-12 rounded-3xl border border-cyan-400/20 bg-cyan-400/5 p-7 sm:p-9"
         >
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
-            Editor&apos;s verdict
+            Catalog notes
           </p>
 
           <h2 className="mt-3 text-3xl font-bold">
-            Our take on {product.name}
+            Product summary: {product.name}
           </h2>
 
           <p className="mt-5 text-lg leading-8 text-slate-300">
@@ -510,9 +511,10 @@ export default async function ProductPage({
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <section className="rounded-3xl border border-white/10 bg-slate-900 p-7">
             <h2 className="text-3xl font-bold">
-              C2H4N3 score details
+              Provisional catalog scoring
             </h2>
 
+            <p className="mt-3 text-sm leading-6 text-slate-400">These existing catalog estimates are not measurements or lab-test results. Use the actual specifications, evidence and your requirements when deciding.</p>
             <div className="mt-7 space-y-5">
               {reviewScores.map(([key, score]) => (
                 <div key={key}>
@@ -722,7 +724,7 @@ export default async function ProductPage({
 
                     <div className="mt-4 flex items-center justify-between gap-4 text-sm">
                       <span className="text-slate-400">
-                        C2H4N3 scores
+                        Provisional catalog scores
                       </span>
 
                       <span className="font-bold text-cyan-300">
@@ -833,12 +835,9 @@ export default async function ProductPage({
           </h2>
 
           <p className="mt-4 max-w-3xl leading-7 text-slate-300">
-            Project C2H4N3 evaluates this product using its specifications,
-            features, intended use cases, strengths, drawbacks, customer-rating
-            signals, and the sources listed below. The editorial score and
-            verdict are separate from retailer relationships and are intended
-            to help readers compare this product with alternatives in the same
-            category.
+            This page contains catalog specifications and preliminary buyer notes.
+            {analysis ? " The buying analysis above is based on the linked manufacturer documentation and original decision guidance. " : " It has not received a detailed evidence-based buying analysis yet. "}
+            Catalog scores are provisional opinions, not results of hands-on testing. The source list identifies available supporting material; missing evidence is not a positive review.
           </p>
 
           <p className="mt-4 text-sm leading-6 text-slate-400">
@@ -858,6 +857,7 @@ export default async function ProductPage({
           <h2 className="text-2xl font-bold">Product sources</h2>
 
           <div className="mt-6 space-y-4">
+            {product.sources.length === 0 && !analysis && <p className="text-slate-300">No supporting sources are recorded. This product is retained for catalog browsing while research is pending.</p>}
             {product.sources.map((source) => (
               <div
                 key={`${source.platform}-${source.url}`}

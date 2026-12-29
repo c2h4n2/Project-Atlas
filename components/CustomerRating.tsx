@@ -23,7 +23,7 @@ export default function CustomerRating({ product }: { product: Product }) {
         </p>
 
         <p className="mt-1 text-[11px] leading-4 text-slate-500">
-          Overall score not yet available.
+          A linked customer-rating source is not available.
         </p>
       </div>
     );
@@ -45,8 +45,8 @@ export default function CustomerRating({ product }: { product: Product }) {
           {reviewCount === 1 ? "review" : "reviews"}
           {summary
             ? summary.sources.length > 1
-              ? ` from ${summary.sources.length} verified sources.`
-              : " from a verified source."
+              ? ` reported across ${summary.sources.length} linked sources.`
+              : " reported by a linked source."
             : "."}
         </p>
       )}

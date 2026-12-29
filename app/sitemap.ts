@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { categories } from "@/data/categories";
 import { products } from "@/data/products";
+import { buyerGuides } from "@/data/buyer-guides";
+import { hasSource } from "@/data/product-analysis";
 import { seoComparisons } from "@/data/seo-comparisons";
 
 const siteUrl =
@@ -15,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/all-products",
     "/compare",
     "/contact",
+    "/guides",
+    ...buyerGuides.map(guide => `/guides/${guide.slug}`),
     "/editorial-policy",
     "/privacy-policy",
     "/terms",
@@ -26,11 +30,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     category.bestHref,
   ]);
 
-  const productRoutes = products.map(
+  const productRoutes = products.filter(hasSource).map(
     (product) => `/products/${product.slug}`,
   );
 
-  const comparisonRoutes = seoComparisons.map(
+  const comparisonRoutes = seoComparisons.filter(comparison => comparison.productSlugs.every(slug => products.some(product => product.slug === slug && hasSource(product)))).map(
     (comparison) => `/compare/${comparison.slug}`,
   );
 

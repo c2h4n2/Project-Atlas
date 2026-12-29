@@ -224,7 +224,7 @@ export default function ProductCard({
           <div className="mt-6 grid grid-cols-2 gap-3">
             <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-4">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-300">
-                C2H4N3 score
+                Catalog score
               </p>
 
               <div className="mt-2">
@@ -234,7 +234,7 @@ export default function ProductCard({
 
             <div className="rounded-2xl border border-white/10 bg-slate-800 p-4">
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-300">
-                Overall score
+                Reported rating
               </p>
 
               {product.customerRating > 0 ? (
@@ -256,7 +256,7 @@ export default function ProductCard({
                   <p className="mt-2 text-lg font-black text-white">Not rated yet</p>
 
                   <p className="mt-2 text-[10px] leading-4 text-slate-400">
-                    Overall score not yet available
+                    Reported rating not yet available
                   </p>
                 </>
               )}
@@ -286,7 +286,7 @@ export default function ProductCard({
               }}
               className="rounded-full bg-cyan-400 px-5 py-3.5 text-center text-sm font-bold text-slate-950 hover:bg-cyan-300"
             >
-              Read full review
+              View product details
             </AtlasTrackedLink>
 
             <RetailerButtons

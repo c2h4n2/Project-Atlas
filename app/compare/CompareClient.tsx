@@ -298,7 +298,7 @@ export default function CompareClient() {
                         href={`/products/${product.slug}`}
                         className="rounded-full bg-cyan-400 px-5 py-3 text-center font-bold text-slate-950"
                       >
-                        Read full review
+                        View product details
                       </Link>
 
                       <button

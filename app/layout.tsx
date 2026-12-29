@@ -8,7 +8,7 @@ import "./globals.css";
 const siteName = "Project C2H4N3";
 
 const siteDescription =
-  "Independent reviews, comparisons, and rankings for smart tech products and emerging consumer technology.";
+  "Technology buying guides, practical calculators, product research and comparisons.";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
@@ -94,9 +94,6 @@ export const metadata: Metadata = {
   creator: siteName,
   publisher: siteName,
 
-  alternates: {
-    canonical: "/",
-  },
 
   openGraph: {
     type: "website",

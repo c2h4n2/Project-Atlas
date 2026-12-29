@@ -247,7 +247,7 @@ export default function AIGlassesPage() {
                       href={`/products/${featuredProduct.slug}`}
                       className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-400 px-6 py-3.5 font-bold text-slate-950 transition hover:bg-cyan-300"
                     >
-                      Read full review
+                      View product details
                       <span aria-hidden="true">→</span>
                     </Link>
 

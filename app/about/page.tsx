@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-slate-950 text-white">
@@ -55,10 +57,12 @@ export default function AboutPage() {
             </h2>
 
             <p className="mt-3">
-              We are launching with AI glasses and plan to expand into additional
-              technology and consumer product categories over time while keeping
-              the same research methodology across the site.
+              The site now covers a broad range of consumer technology, from laptops and displays to printers, storage and wearables. We are improving the catalog in stages, adding source-based buying analysis and original tools for real purchase decisions. Not every catalog entry has been fully researched. Our preliminary scores are not hands-on tests.
             </p>
+          </section>
+          <section>
+            <h2 className="text-2xl font-bold text-white">Use our tools or suggest a correction</h2>
+            <p className="mt-3">Start with our <Link href="/guides" className="text-cyan-300 underline">free guides and calculators</Link>. See our <Link href="/editorial-policy" className="text-cyan-300 underline">editorial policy</Link> for research limitations, or <Link href="/contact" className="text-cyan-300 underline">contact us</Link> to flag an error.</p>
           </section>
         </div>
       </article>

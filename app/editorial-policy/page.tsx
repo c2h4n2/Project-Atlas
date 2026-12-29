@@ -28,7 +28,7 @@ export default function EditorialPolicyPage() {
         </h1>
 
         <p className="mt-4 text-sm text-slate-400">
-          Last updated: July 2026
+          Last updated: December 29, 2026
         </p>
 
         <div className="mt-10 space-y-8 leading-8 text-slate-300">
@@ -50,10 +50,7 @@ export default function EditorialPolicyPage() {
             </h2>
 
             <p className="mt-3">
-              Products generally must maintain a strong customer rating,
-              meaningful review volume, current availability, and no major
-              pattern of unresolved recurring complaints before they qualify
-              for inclusion.
+              Catalog inclusion is not an endorsement. Some products are listed to make general comparison easier while research is pending. Entries without a recorded supporting source are kept accessible for browsing but excluded from the search sitemap and marked not to be indexed. More detailed buying analysis is clearly labeled and linked to the evidence used.
             </p>
           </section>
 
@@ -63,10 +60,7 @@ export default function EditorialPolicyPage() {
             </h2>
 
             <p className="mt-3">
-              Our research may include retailer customer ratings, review
-              counts, manufacturer specifications, professional testing,
-              product documentation, availability, pricing, and recurring
-              customer feedback.
+              Our buying analysis uses manufacturer documentation and original reasoning about fit, costs, and trade-offs. Product pages may also include linked retailer rating snapshots. We do not claim first-hand testing unless a page documents that testing. Manufacturer claims are not independent measurements, and a source link alone does not establish that every claim has been validated.
             </p>
           </section>
 
@@ -76,10 +70,7 @@ export default function EditorialPolicyPage() {
             </h2>
 
             <p className="mt-3">
-              Retailer customer ratings are displayed separately from the
-              Project C2H4N3 editorial score. Customer ratings reflect the
-              source platform, while the C2H4N3 score reflects our broader
-              editorial assessment.
+              Customer ratings require a recorded source containing a rating and review count. They reflect historical source snapshots and may differ from current ratings. Existing C2H4N3 catalog scores are preliminary editorial estimates, not measured performance or verified customer opinions. Precise score differences should not be treated as proof of superiority.
             </p>
           </section>
 
@@ -89,10 +80,7 @@ export default function EditorialPolicyPage() {
             </h2>
 
             <p className="mt-3">
-              Rankings may consider reliability, features, value, usability,
-              customer feedback, review volume, and the strength of available
-              evidence. Rankings can change when products, prices, ratings, or
-              availability change.
+              Category rankings currently sort the catalog&apos;s provisional scores. They are starting points for researching alternatives, not test-based rankings. Buyers should compare actual specifications, compatibility, documented limitations and total costs. Equal or near-equal scores do not establish which product is better.
             </p>
           </section>
 
@@ -114,9 +102,7 @@ export default function EditorialPolicyPage() {
             </h2>
 
             <p className="mt-3">
-              We may update articles when product information changes or when
-              errors are identified. Material corrections should be made as
-              clearly and promptly as practical.
+              We welcome corrections through our <Link href="/contact" className="text-cyan-300 underline">contact page</Link>. Include the exact model, page URL and supporting source. Research dates identify when linked material was checked; they are not proof of ongoing live monitoring. Our <Link href="/guides" className="text-cyan-300 underline">calculators and guides</Link> state their assumptions and limitations.
             </p>
           </section>
         </div>

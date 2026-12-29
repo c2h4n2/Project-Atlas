@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { buyerGuides } from "@/data/buyer-guides";
 import AtlasTrackedLink from "@/components/AtlasTrackedLink";
 import ProductExplorer from "@/components/ProductExplorer";
 import ProductImage from "@/components/ProductImage";
@@ -10,6 +12,7 @@ export default function CategoryLanding({
   categoryId: string;
 }) {
   const category = getCategory(categoryId);
+  const guide = buyerGuides.find(item => item.categoryId === categoryId);
 
   if (!category) {
     return null;
@@ -91,16 +94,15 @@ export default function CategoryLanding({
 
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
             {category.description} Explore{" "}
-            {categoryProducts.length} C2H4N3-reviewed products,
-            compare the strongest options, and open the full
-            review before you buy.
+            {categoryProducts.length} catalog entries,
+            compare specifications, and open product details before you buy.
           </p>
 
           <p className="mt-4 text-sm font-semibold text-slate-400">
-            {categoryProducts.length} products reviewed in this
-            category.
+            Catalog scores are preliminary estimates, not hands-on tests.
           </p>
 
+          {guide && <Link className="mt-5 inline-block font-semibold text-cyan-300 underline" href={`/guides/${guide.slug}`}>{guide.title} →</Link>}
           <div className="mt-8 flex flex-wrap gap-3">
             <AtlasTrackedLink
               href={category.bestHref}
@@ -284,7 +286,7 @@ export default function CategoryLanding({
                     }}
                     className="mt-6 block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-5 py-3 text-center text-sm font-bold text-cyan-300 transition hover:bg-cyan-400/10"
                   >
-                    Read full review
+                    View product details
                   </AtlasTrackedLink>
                 </article>
               ))}

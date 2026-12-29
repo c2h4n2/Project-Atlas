@@ -175,7 +175,7 @@ export default function ProductExplorer({
               onChange={(event) => setSortMode(event.target.value as SortMode)}
               className="mt-2 w-full rounded-2xl border border-white/10 bg-slate-950 px-4 py-3.5 text-sm text-white outline-none focus:border-cyan-400/60"
             >
-              <option value="C2H4N3-desc">Highest C2H4N3 score</option>
+              <option value="C2H4N3-desc">Highest catalog score</option>
               <option value="rating-desc">Highest customer rating</option>
               <option value="reviews-desc">Most customer reviews</option>
               <option value="name-asc">Product name A–Z</option>

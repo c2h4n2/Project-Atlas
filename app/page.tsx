@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buyerGuides } from "@/data/buyer-guides";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import AtlasTrackedLink from "@/components/AtlasTrackedLink";
@@ -5,6 +7,8 @@ import ProductImage from "@/components/ProductImage";
 import HeroActions from "@/components/HeroActions";
 import { products } from "@/data/products";
 import { categories } from "@/data/categories";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const rankedProducts = [...products].sort(
   (a, b) => b.editorialScore - a.editorialScore,
@@ -28,12 +32,12 @@ const trustPoints = [
   {
     title: "Independent editorial scores",
     description:
-      "C2H4N3 scores are shown separately from customer ratings and retailer data.",
+      "Catalog scores are shown separately from customer ratings and retailer data.",
   },
   {
     title: "Customer feedback considered",
     description:
-      "We review rating averages, review volume, recurring praise, and common complaints.",
+      "Where recorded, source-linked rating averages and review counts are provided separately.",
   },
   {
     title: "Side-by-side comparisons",
@@ -48,12 +52,12 @@ const trustPoints = [
   {
     title: "No sponsored rankings",
     description:
-      "Products do not receive a higher C2H4N3 score because of advertising or retailer relationships.",
+      "Products do not receive a higher Catalog score because of advertising or retailer relationships.",
   },
   {
     title: "Built for practical decisions",
     description:
-      "Our reviews focus on real-world usefulness, limitations, comfort, features, and overall value.",
+      "Our buying guides focus on real-world usefulness, limitations, comfort, features, and overall value.",
   },
 ];
 
@@ -71,7 +75,7 @@ const evaluationCriteria = [
   {
     title: "Customer experience",
     description:
-      "Overall scores, review volume, recurring praise, and common complaints.",
+      "Reported customer ratings and linked review counts when available.",
   },
   {
     title: "Battery and value",
@@ -95,53 +99,63 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-               Project C2H4N3 brings {products.length} reviewed products across {categories.length} tech categories into one place, with separate editorial scores, customer signals, comparisons, and practical buying advice.
+               Use free buying calculators, practical technology guides and a comparison catalog of {products.length} products across {categories.length} categories.
             </p>
 
             <HeroActions />
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-500">
-              <Link href="/editorial-policy" className="transition hover:text-cyan-300">Independent scoring methodology</Link>
+              <Link href="/editorial-policy" className="transition hover:text-cyan-300">Editorial approach</Link>
               <Link href="/affiliate-disclosure" className="transition hover:text-cyan-300">Clear affiliate disclosure</Link>
-              <span>{products.length} reviewed products</span>
+              <span>{products.length} catalog entries</span>
             </div>
           </div>
 
           <div className="rounded-[2rem] border border-white/10 bg-white/5 p-7 shadow-2xl shadow-black/20 sm:p-8">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-400">
-              Product qualification
+              Research and comparison
             </p>
 
             <h2 className="mt-4 text-2xl font-bold sm:text-3xl">
-              Only well-reviewed products make the list.
+              Understand the evidence before you buy.
             </h2>
 
             <div className="mt-7 space-y-4">
               <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
-                <p className="font-bold text-white">Strong customer ratings</p>
+                <p className="font-bold text-white">Linked customer-rating sources</p>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Products must demonstrate consistently positive customer
-                  feedback from reputable sources.
+                  Customer ratings are displayed only when a recorded source includes a rating and review count.
                 </p>
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
-                <p className="font-bold text-white">Meaningful review volume</p>
+                <p className="font-bold text-white">Catalog coverage</p>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  We look beyond products supported by only a small number of
-                  ratings.
+                  Some entries are preliminary product information. Check the source and research status on each product page.
                 </p>
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-5">
-                <p className="font-bold text-white">Multiple research signals</p>
+                <p className="font-bold text-white">Practical buying decisions</p>
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Ratings, recurring complaints, product specifications, and
-                  professional testing are considered together.
+                  Our buying guides use your own requirements and published specifications; catalog scores are not lab measurements.
                 </p>
               </div>
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+        <h2 className="text-3xl font-black sm:text-4xl">Free buying guides and calculators</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-slate-300">Calculate the right monitor size, estimate printer costs, plan SSD space or build a laptop checklist before choosing a model.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {buyerGuides.map(guide => <Link key={guide.slug} href={`/guides/${guide.slug}`} className="rounded-2xl border border-white/10 bg-slate-900 p-5 transition hover:border-cyan-400/50">
+            <h3 className="text-lg font-bold text-cyan-300">{guide.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-300">{guide.description}</p>
+            <span className="mt-3 inline-block text-sm font-semibold text-white">{guide.tool ? "Guide and calculator" : "Buying checklist"} →</span>
+          </Link>)}
+        </div>
+        <Link href="/guides" className="mt-5 inline-block font-semibold text-cyan-300">All buying guides →</Link>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-14 sm:py-16">
@@ -154,7 +168,7 @@ export default function Home() {
               Top pick from every category
             </h2>
             <p className="mt-3 max-w-2xl text-slate-400">
-              The highest C2H4N3-scoring product in each category.
+              The highest provisional catalog score in each category. These are starting points, not tested rankings.
             </p>
           </div>
 
@@ -207,7 +221,7 @@ export default function Home() {
                   <div className="mt-5 grid grid-cols-2 gap-3">
                     <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-3">
                       <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
-                        C2H4N3 score
+                        Catalog score
                       </p>
                       <div className="mt-2 flex items-end gap-1">
                         <span className="text-2xl font-black">
@@ -222,7 +236,7 @@ export default function Home() {
 
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
                       <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
-                        Overall score
+                        Reported rating
                       </p>
                       <div className="mt-2 flex items-end gap-1">
                         {product.customerRating > 0 ? (
@@ -258,7 +272,7 @@ export default function Home() {
                       }}
                       className="block rounded-full bg-cyan-400 px-5 py-3 text-center text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
                     >
-                      Read full review
+                      View product details
                     </AtlasTrackedLink>
                   </div>
                 </div>
@@ -322,8 +336,7 @@ export default function Home() {
                 Products that meet our standards
               </h2>
               <p className="mt-4 max-w-2xl leading-7 text-slate-300">
-                Products are ranked by Atlas editorial score using a consistent
-                review framework.
+                Products are sorted by provisional catalog score. These are not measured performance rankings.
               </p>
             </div>
 
@@ -438,7 +451,7 @@ export default function Home() {
         </h2>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-400">
-          Browse all reviews, see our top picks, or compare products side by
+          Browse all products, see our top picks, or compare products side by
           side.
         </p>
 

@@ -97,8 +97,8 @@ export default function CustomerRatingBreakdown({
                 {summary.totalReviewCount.toLocaleString()} customer{" "}
                 {summary.totalReviewCount === 1 ? "review" : "reviews"} from{" "}
                 {summary.sources.length > 1
-                  ? `${summary.sources.length} verified sources`
-                  : "a verified source"}
+                  ? `${summary.sources.length} linked sources`
+                  : "a linked source"}
                 .
               </p>
             </div>

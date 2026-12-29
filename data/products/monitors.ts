@@ -43,7 +43,7 @@ export const monitors: Product[] = [
     editorVerdict: "Alienware 32 4K QD-OLED AW3225QF is a strong monitor choice for premium 4k gaming. Buyers should confirm GPU compatibility, desk space, connectivity, and current pricing before purchase.",
     bestFor: ["Premium 4K gaming","Desktop productivity or gaming","Buyers comparing current premium displays","Users prioritizing image quality and refresh performance"],
     reviewScores: { design: 9.4, imageQuality: 9.5, color: 9.4, motion: 9.5, connectivity: 9.3, ergonomics: 9.3, hdr: 9.4, value: 9.3 },
-    specs: { type: "Curved gaming monitor", panel: "32-inch QD-OLED", resolution: "3840×2160", refreshRate: "240Hz", connectivity: "HDMI / DisplayPort", hdr: "Model-specific HDR support", adaptiveSync: "Model-specific adaptive sync support", stand: "Model-specific ergonomic stand" },
+    specs: { type: "Curved gaming monitor", panel: "31.6-inch QD-OLED, 1700R curved", resolution: "3840×2160", refreshRate: "240Hz", connectivity: "2 × HDMI 2.1, DisplayPort 1.4", hdr: "Model-specific HDR support", adaptiveSync: "Model-specific adaptive sync support", stand: "Model-specific ergonomic stand" },
     pros: ["Strong image quality","Modern high-refresh capabilities","Useful connectivity for its class","Good fit for its target buyer"],
     cons: ["Premium displays can be expensive","OLED models require burn-in awareness","GPU demands rise with resolution and refresh rate"],
     sources: [{ platform: "Alienware", rating: 0, reviewCount: 0, url: "https://www.dell.com/en-us/shop/alienware-32-4k-qd-oled-gaming-monitor-aw3225qf/apd/210-blmq/monitors-monitor-accessories", checkedAt: "2026-08-08" }],

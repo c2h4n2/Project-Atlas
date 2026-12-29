@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ProductExplorer from "@/components/ProductExplorer";
 import { products } from "@/data/products";
 
@@ -16,8 +17,9 @@ export default function MonitorsPage() {
           Monitors
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-          Search and compare Project C2H4N3 monitor reviews across productivity, creative, ultrawide, OLED, and high-refresh gaming displays.
+          Search and compare Project C2H4N3 monitor specifications across productivity, creative, ultrawide, OLED, and high-refresh gaming displays.
         </p>
+        <Link href="/guides/monitor-resolution-and-desk-fit" className="mt-5 inline-block font-bold text-cyan-300">Monitor sizing and PPI calculator →</Link>
         <div className="mt-10">
           <ProductExplorer products={categoryProducts} />
         </div>

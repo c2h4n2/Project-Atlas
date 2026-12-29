@@ -36,12 +36,11 @@ export default function ContactPage() {
           <h2 className="text-2xl font-bold">Contact information</h2>
 
           <p className="mt-6 text-slate-300">
-            A dedicated contact email will be added before the public launch of
-            Project C2H4N3.
+            Email: <a className="font-semibold text-cyan-300 underline" href="mailto:c2h4n2@yahoo.com">c2h4n2@yahoo.com</a>
           </p>
 
           <p className="mt-4 text-slate-400">
-            Until then, this page serves as a placeholder for Version 1.0.
+            For corrections, include the product name, the page URL and a link to the supporting documentation if available. Please do not send passwords, payment details or other sensitive information.
           </p>
         </div>
 

@@ -4,6 +4,7 @@ const explore = [
   { label: "All products", href: "/all-products" },
   { label: "Top picks", href: "/top-picks" },
   { label: "Compare", href: "/compare" },
+  { label: "Buying guides & calculators", href: "/guides" },
 ];
 
 const trust = [

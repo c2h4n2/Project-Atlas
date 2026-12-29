@@ -5,6 +5,7 @@ import AtlasAnalyticsEvent from "@/components/AtlasAnalyticsEvent";
 import AtlasTrackedLink from "@/components/AtlasTrackedLink";
 import ProductImage from "@/components/ProductImage";
 import RetailerButtons from "@/components/RetailerButtons";
+import { hasSource } from "@/data/product-analysis";
 import { getCategory } from "@/data/categories";
 import { products, type Product } from "@/data/products";
 import { getSeoComparison, seoComparisons } from "@/data/seo-comparisons";
@@ -37,9 +38,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!pair) return {};
   const { a, b } = pair;
   const title = `${a.name} vs ${b.name}: Which Is Better?`;
-  const description = `Compare ${a.name} vs ${b.name} across C2H4N3 scores, specifications, strengths, trade-offs, and buying recommendations.`;
+  const description = `Compare ${a.name} vs ${b.name} across Catalog scores, specifications, strengths, trade-offs, and buying recommendations.`;
   const canonical = `/compare/${comparison}`;
-  return { title, description, alternates: { canonical }, openGraph: { type: "website", url: canonical, title, description }, twitter: { card: "summary_large_image", title, description } };
+  return { title, description, alternates: { canonical }, ...(!hasSource(a) || !hasSource(b) ? { robots: { index: false, follow: true } } : {}), openGraph: { type: "website", url: canonical, title, description }, twitter: { card: "summary_large_image", title, description } };
 }
 
 export default async function SeoComparisonPage({ params }: Props) {
@@ -59,8 +60,8 @@ export default async function SeoComparisonPage({ params }: Props) {
       question: `Which is better, ${a.name} or ${b.name}?`,
       answer:
         winner.slug === a.slug
-          ? `${a.name} has the higher C2H4N3 editorial score at ${a.editorialScore.toFixed(1)}/10 versus ${b.editorialScore.toFixed(1)}/10 for ${b.name}. The better choice still depends on your priorities and the trade-offs shown on this page.`
-          : `${b.name} has the higher C2H4N3 editorial score at ${b.editorialScore.toFixed(1)}/10 versus ${a.editorialScore.toFixed(1)}/10 for ${a.name}. The better choice still depends on your priorities and the trade-offs shown on this page.`,
+          ? `${a.name} has a provisional catalog score of ${a.editorialScore.toFixed(1)}/10 versus ${b.editorialScore.toFixed(1)}/10 for ${b.name}. Scores may be tied. The better choice still depends on your priorities and the trade-offs shown on this page.`
+          : `${b.name} has a provisional catalog score of ${b.editorialScore.toFixed(1)}/10 versus ${a.editorialScore.toFixed(1)}/10 for ${a.name}. Scores may be tied. The better choice still depends on your priorities and the trade-offs shown on this page.`,
     },
     {
       question: `Who should choose ${a.name}?`,
@@ -137,7 +138,7 @@ export default async function SeoComparisonPage({ params }: Props) {
                 <span className="font-bold text-white">
                   {winner.name}
                 </span>{" "}
-                is our overall pick in this matchup with a C2H4N3 score of{" "}
+                has a provisional catalog score of{" "}
                 <span className="font-bold text-cyan-300">
                   {winner.editorialScore.toFixed(1)}/10
                 </span>{" "}
@@ -146,14 +147,13 @@ export default async function SeoComparisonPage({ params }: Props) {
               </p>
 
               <p className="mt-3 leading-7 text-slate-400">
-                The score is not the whole decision. Choose based on your
-                priorities, budget, and the trade-offs below.
+                The scores are preliminary catalog estimates, not hands-on test results. Choose based on your priorities, budget and the documented trade-offs. Equal scores are not evidence that either product is better.
               </p>
             </div>
 
             <div className="shrink-0 rounded-2xl border border-cyan-400/25 bg-slate-950/70 px-6 py-5">
               <p className="text-xs font-black uppercase tracking-[0.16em] text-cyan-300">
-                Overall pick
+                Higher catalog score (or tied)
               </p>
 
               <p className="mt-2 text-5xl font-black text-cyan-300">
@@ -239,9 +239,9 @@ export default async function SeoComparisonPage({ params }: Props) {
             <div className="p-6">
               <p className="text-sm font-semibold text-cyan-400">{product.brand}</p><h2 className="mt-2 text-2xl font-bold">{product.name}</h2>
               <p className="mt-4 leading-7 text-slate-300">{product.shortDescription}</p>
-              <div className="mt-5 rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-4"><p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">C2H4N3 score</p><p className="mt-2 text-4xl font-black">{product.editorialScore.toFixed(1)}<span className="text-sm text-slate-400"> / 10</span></p></div>
+              <div className="mt-5 rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-4"><p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">Catalog score</p><p className="mt-2 text-4xl font-black">{product.editorialScore.toFixed(1)}<span className="text-sm text-slate-400"> / 10</span></p></div>
               <div className="mt-5"><RetailerButtons links={product.affiliateLinks} productSlug={product.slug} productName={product.name} sourceSurface="seo_comparison" /></div>
-              <AtlasTrackedLink href={`/products/${product.slug}`} eventName="review_click" eventParams={{ product_slug: product.slug, product_name: product.name, category_id: product.categoryId ?? "", source_surface: "seo_comparison" }} className="mt-5 block rounded-full border border-white/20 px-5 py-3 text-center font-bold">Read full review</AtlasTrackedLink>
+              <AtlasTrackedLink href={`/products/${product.slug}`} eventName="review_click" eventParams={{ product_slug: product.slug, product_name: product.name, category_id: product.categoryId ?? "", source_surface: "seo_comparison" }} className="mt-5 block rounded-full border border-white/20 px-5 py-3 text-center font-bold">View product details</AtlasTrackedLink>
             </div>
           </article>)}
         </div>

@@ -31,13 +31,6 @@ export function getCustomerRatingSummary(
   const sources = product.sources.filter(isRatedSource);
 
   if (sources.length === 0) {
-    if (product.customerRating > 0 && product.totalReviewCount > 0) {
-      return {
-        sources: [],
-        combinedRating: product.customerRating,
-        totalReviewCount: product.totalReviewCount,
-      };
-    }
     return null;
   }
 

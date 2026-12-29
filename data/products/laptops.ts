@@ -11,7 +11,7 @@ export const laptops: Product[] = [
     editorVerdict: "MacBook Air 13-inch (M5) is a strong laptop choice for best overall ultraportable. Buyers should confirm configuration, memory, storage, graphics, and current pricing before purchase.",
     bestFor: ["Best overall ultraportable","Everyday productivity","Buyers comparing premium current-generation laptops","Users prioritizing performance and portability"],
     reviewScores: { design: 9.4, portability: 9.4, display: 9.5, performance: 9.6, battery: 9.4, keyboard: 9.3, connectivity: 9.3, value: 9.3 },
-    specs: { type: "Ultraportable laptop", processor: "Apple M5", display: "13.6-inch Liquid Retina", battery: "Up to 18 hours", operatingSystem: "macOS", memory: "Configuration dependent", storage: "SSD; configuration dependent", graphics: "Integrated or discrete graphics depending on configuration" },
+    specs: { type: "Ultraportable laptop", processor: "Apple M5", display: "13.6-inch 2560 × 1664 Liquid Retina", battery: "Up to 18 hours", operatingSystem: "macOS", memory: "16GB unified memory; configurable", storage: "SSD; configuration dependent", graphics: "Integrated Apple M5 GPU; configuration dependent" },
     pros: ["Strong overall platform","Premium display and build options","Good fit for its target buyer","Current-generation connectivity"],
     cons: ["Pricing varies widely by configuration","Memory and storage upgrades can be expensive","Real-world battery varies by workload"],
     sources: [{ platform: "Apple", rating: 0, reviewCount: 0, url: "https://www.apple.com/macbook-air/", checkedAt: "2026-08-08" }],
